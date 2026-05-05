@@ -21,6 +21,8 @@ public class Program {
 												
 		IO.print("Enter department's name: ");
 		Department departmentName = new Department(sc.nextLine());
+		
+		IO.println();
 		IO.println("Enter worker data:");
 		IO.print("Name: ");
 		String workerName = sc.nextLine();
@@ -31,12 +33,14 @@ public class Program {
 		
 		Worker worker = new Worker(workerName, WorkerLevel.valueOf(workerLevel), baseSalary, departmentName);
 		
+		IO.println();
 		IO.print("How many contracts to this worker? ");
 		int numberOfContracts = sc.nextInt();
 		
 		for(int i = 1; i <= numberOfContracts; i++) {
 			
-			IO.println("Entre com os dados do contrato #" + i + " data:");
+			IO.println();
+			IO.println("Enter contract #" + i + " data:");
 			IO.print("Data (DD/MM/YYYY): ");
 			LocalDate contractDate = LocalDate.parse(sc.next(), fmt);
 			IO.print("Valor por hora: ");
@@ -48,10 +52,13 @@ public class Program {
 			worker.addContract(contract);
 		}
 		
+		IO.println();
 		IO.print("Enter month and year to calculate income (MM/YYYY): ");
-		YearMonth incomeCalculator = YearMonth.parse(sc.next(), DateTimeFormatter.ofPattern("MM/yyyy"));
+		String monthAndYear = sc.next();
+		int month = Integer.parseInt(monthAndYear.substring(0, 2));
+		int year = Integer.parseInt(monthAndYear.substring(3));
 		IO.println(worker);
-		IO.println("Income for " + incomeCalculator.format(DateTimeFormatter.ofPattern("MM/yyyy")) + ": " + String.format("%.2f%n", worker.income(incomeCalculator.getYear(), incomeCalculator.getMonthValue())));
+		IO.println("Income for " + monthAndYear + ": " + String.format("%.2f%n", worker.income(year, month)));
 				
 		sc.close();
 		
